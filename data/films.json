@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "ad": "Inception",
+    "yonetmen": "Christopher Nolan",
+    "yil": 2010,
+    "puan": 8.8,
+    "tur": "bilim-kurgu"
+  },
+  {
+    "id": 2,
+    "ad": "John Wick",
+    "yonetmen": "Chad Stahelski",
+    "yil": 2014,
+    "puan": 7.4,
+    "tur": "aksiyon"
+  },
+  {
+    "id": 1797191984013,
+    "title": "Yeni Film",
+    "year": 2024
+  }
+]
