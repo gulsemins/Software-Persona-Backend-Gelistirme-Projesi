@@ -12,12 +12,15 @@
     "ad": "John Wick",
     "yonetmen": "Chad Stahelski",
     "yil": 2014,
-    "puan": 7.4,
+    "puan": 9,
     "tur": "aksiyon"
   },
   {
-    "id": 1797191984013,
-    "title": "Yeni Film",
-    "year": 2024
+    "id": 1797273809124,
+    "ad": "hamnet",
+    "yonetmen": "test",
+    "yil": 2014,
+    "puan": 9,
+    "tur": "dram"
   }
 ]
