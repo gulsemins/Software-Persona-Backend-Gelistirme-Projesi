@@ -1,6 +1,7 @@
-
 const express = require('express');
+const validation = require('../middleware/validations');
 const { read, write } = require('../utils/file');
+const { randomUUID } = require('crypto');
 
 const router = express.Router();
 
@@ -9,10 +10,24 @@ router.get('/', async (req, res) => {
     res.json(films);
 });
 
-router.post('/', async (req, res) => {
+router.get('/:id', async (req, res) => {
+    const films = await read();
+    const film = films.find(film => film.id === req.params.id);
+
+    if (!film) {
+        return res.status(404).json({
+            basarili: false,
+            mesaj: 'Film bulunamadı'
+        });
+    }
+
+    res.json(film);
+});
+
+router.post('/', validation(true), async (req, res) => {
     const newFilm = {
         ...req.body,
-        id: Date.now()
+        id: randomUUID()
     };
 
     const films = await read();
@@ -21,13 +36,13 @@ router.post('/', async (req, res) => {
     await write(films);
 
     res.status(201).json({
-        mesaj: 'Ürün eklendi',
+        mesaj: 'Film eklendi',
         film: newFilm
     });
 });
 
-router.put('/:id', async (req, res) => {
-    const filmId = Number(req.params.id);
+router.put('/:id', validation(false), async (req, res) => {
+    const filmId = req.params.id;
     const films = await read();
 
     const filmIndex = films.findIndex(
@@ -61,7 +76,7 @@ router.put('/:id', async (req, res) => {
 });
 
 router.delete('/:id', async (req, res) => {
-    const filmId = Number(req.params.id);
+    const filmId = req.params.id;
     const films = await read();
 
     const filmIndex = films.findIndex(

@@ -19,7 +19,6 @@ module.exports = {
 };
 
 //test için
-
 {if (require.main === module) {
 
     async function test() {

@@ -1,26 +1,58 @@
 [
   {
-    "id": 1,
+    "ad": "toy story",
+    "yonetmen": "Ctest",
+    "yil": 2014,
+    "puan": 9,
+    "tur": "animasyon",
+    "id": "aeabb6ef-90c0-44c8-9072-a6df69ffd5c4"
+  },
+  {
+    "ad": "The Prestige ",
+    "yonetmen": " Christopher Nolan",
+    "yil": 2006,
+    "puan": 9,
+    "tur": "Bilim Kurgu",
+    "id": "4a9695b0-db89-4d48-9994-38661147ab0c"
+  },
+  {
+    "ad": "The Godfather ",
+    "yonetmen": " Francis Ford Coppola",
+    "yil": 1972,
+    "puan": 9,
+    "tur": " Dram",
+    "id": "92e75a6a-874b-4cdd-9911-aeaf24fe817a"
+  },
+  {
     "ad": "Inception",
     "yonetmen": "Christopher Nolan",
     "yil": 2010,
     "puan": 8.8,
-    "tur": "bilim-kurgu"
+    "tur": "bilim-kurgu",
+    "id": "bab2eaf7-c4d7-4231-92ba-a00b411c6751"
   },
   {
-    "id": 2,
-    "ad": "John Wick",
-    "yonetmen": "Chad Stahelski",
+    "id": "2",
+    "ad": "testy",
+    "yonetmen": "Ctest",
     "yil": 2014,
     "puan": 9,
-    "tur": "aksiyon"
+    "tur": "animasyon"
   },
   {
-    "id": 1797273809124,
-    "ad": "hamnet",
-    "yonetmen": "test",
+    "id": "9c1f6f12-fa9e-4471-b340-ca606dc9a0c2",
+    "ad": "testy",
+    "yonetmen": "Ctest",
     "yil": 2014,
     "puan": 9,
-    "tur": "dram"
+    "tur": "5"
+  },
+  {
+    "id": "3563a794-48fa-45f9-82b8-1346144e851c",
+    "ad": "testy",
+    "yonetmen": "Ctest",
+    "yil": 2014,
+    "puan": 9,
+    "tur": "5"
   }
 ]
