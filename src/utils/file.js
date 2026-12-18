@@ -4,13 +4,23 @@ const path = require('path');
 const filePath = path.join(__dirname, '../../data/films.json');
 
 const read = async () => {
-    const data = await fs.readFile(filePath, 'utf-8');
-    return JSON.parse(data);
+    try {
+        const data = await fs.readFile(filePath, 'utf-8');
+        return JSON.parse(data);
+    } catch (error) {
+        console.error('Error reading data:', error);
+        throw error;
+    }
 };
 
 const write = async (data) => {
-    const content = JSON.stringify(data, null, 2);
-    await fs.writeFile(filePath, content, 'utf-8');
+    try {
+        const content = JSON.stringify(data, null, 2);
+        await fs.writeFile(filePath, content, 'utf-8');
+    } catch (error) {
+        console.error('Error writing data:', error);
+        throw error;
+    }
 };
 
 module.exports = {

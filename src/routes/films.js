@@ -6,8 +6,18 @@ const { randomUUID } = require('crypto');
 const router = express.Router();
 
 router.get('/', async (req, res) => {
-    const films = await read();
-    res.json(films);
+    let films = await read();
+
+    const filters = ["ad", "yonetmen", "yil", "tur", "puan"];
+
+    for (const field of filters) {
+        const value = req.query[field];
+        if (value) {
+            films = films.filter((film) => 
+            film[field] && film[field].toString().toLowerCase().includes(value.toLowerCase()));
+        }
+    }
+    res.status(200).json(films);
 });
 
 router.get('/:id', async (req, res) => {
@@ -21,7 +31,7 @@ router.get('/:id', async (req, res) => {
         });
     }
 
-    res.json(film);
+    res.status(200).json(film);
 });
 
 router.post('/', validation(true), async (req, res) => {
@@ -94,7 +104,7 @@ router.delete('/:id', async (req, res) => {
 
     await write(films);
 
-    res.json({
+    res.status(200).json({
         basarili: true,
         mesaj: 'Film silindi',
         silinen: deletedFilm
